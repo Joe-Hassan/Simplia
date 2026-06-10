@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simplia — Digital Marketing &amp; Web Design · Los Angeles</title>
+  <meta name="description" content="Simplia builds brands that can't be ignored. Web design, local SEO, Google Ads, and social media management for businesses across Los Angeles. 4.8★ · 318 reviews.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --parchment:   #f5f0e8;
+      --forest:      #1c2219;
+      --amber:       #c47c2a;
+      --amber-d:     #a8641a;
+      --amber-pale:  #f0e4ce;
+      --sage:        #3d6145;
+      --warm-black:  #131310;
+      --warm-text:   #2a2318;
+      --muted:       #7a6e5f;
+      --border:      #ddd5c5;
+      --serif:       'DM Serif Display', Georgia, serif;
+      --sans:        'Manrope', system-ui, sans-serif;
+      --mono:        'Space Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--parchment);
+      color: var(--warm-text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* ── NAVIGATION ── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      padding: 1.4rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background .35s ease, box-shadow .35s ease;
+    }
+    #nav.scrolled {
+      background: rgba(245,240,232,.92);
+      backdrop-filter: blur(14px) saturate(1.4);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-logo {
+      font-family: var(--serif); font-size: 1.55rem;
+      letter-spacing: -.025em; color: var(--parchment);
+      text-decoration: none; transition: color .35s;
+    }
+    #nav.scrolled .nav-logo { color: var(--forest); }
+    .nav-links { display: flex; align-items: center; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-size: .78rem; font-weight: 500;
+      letter-spacing: .07em; text-transform: uppercase;
+      color: rgba(245,240,232,.7); text-decoration: none;
+      transition: color .25s;
+    }
+    #nav.scrolled .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--amber) !important; }
+    .nav-cta {
+      font-size: .78rem !important; font-weight: 700 !important;
+      letter-spacing: .07em !important; text-transform: uppercase !important;
+      color: var(--forest) !important; background: var(--amber);
+      padding: .55rem 1.3rem; border-radius: 2px;
+      transition: background .25s, transform .2s !important;
+    }
+    .nav-cta:hover { background: var(--amber-d) !important; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--forest);
+      display: grid;
+      grid-template-columns: 55% 45%;
+      position: relative; overflow: hidden;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 9rem 4rem 7rem 3rem;
+      position: relative; z-index: 2;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono); font-size: .7rem;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 2rem;
+      opacity: 0; animation: fadeUp .7s ease forwards .15s;
+    }
+    .hero-h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 4.2vw, 5.2rem);
+      line-height: 1.06; letter-spacing: -.035em;
+      color: var(--parchment); margin-bottom: 1.8rem;
+      opacity: 0; animation: fadeUp .8s ease forwards .3s;
+    }
+    .hero-h1 em { font-style: italic; color: var(--amber); }
+    .hero-sub {
+      font-size: 1.025rem; font-weight: 400; line-height: 1.72;
+      color: rgba(245,240,232,.55); max-width: 40ch;
+      margin-bottom: 3rem;
+      opacity: 0; animation: fadeUp .8s ease forwards .5s;
+    }
+    .hero-actions {
+      display: flex; align-items: center; gap: 2rem;
+      opacity: 0; animation: fadeUp .8s ease forwards .65s;
+    }
+    .btn-amber {
+      display: inline-block; font-size: .82rem; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      color: var(--forest); background: var(--amber);
+      padding: .9rem 2rem; border-radius: 2px;
+      text-decoration: none;
+      transition: background .25s, transform .2s;
+    }
+    .btn-amber:hover { background: var(--amber-d); transform: translateY(-1px); }
+    .hero-ghost-link {
+      font-size: .82rem; font-weight: 500;
+      color: rgba(245,240,232,.6); text-decoration: none;
+      border-bottom: 1px solid rgba(245,240,232,.22); padding-bottom: 1px;
+      transition: color .25s, border-color .25s;
+    }
+    .hero-ghost-link:hover { color: var(--parchment); border-color: var(--amber); }
+
+    .hero-right {
+      position: relative; overflow: hidden;
+    }
+    .hero-right video {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(.6) saturate(.8);
+    }
+    /* double gradient: left bleeds into text, bottom creates depth */
+    .hero-right::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(105deg, var(--forest) 0%, transparent 45%);
+    }
+    .hero-right::after {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to top, rgba(28,34,25,.7) 0%, transparent 40%);
+    }
+    @keyframes kenburns {
+      from { transform: scale(1.07) translate(0, 0); }
+      to   { transform: scale(1.0)  translate(-.5%, .5%); }
+    }
+
+    /* stat bar pinned to bottom of hero */
+    .hero-bar {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+      display: flex; align-items: center; gap: 0; flex-wrap: nowrap;
+      border-top: 1px solid rgba(255,255,255,.07);
+      opacity: 0; animation: fadeUp .7s ease forwards 1s;
+    }
+    .hero-stat {
+      flex: 1; display: flex; flex-direction: column; align-items: flex-start;
+      padding: 1.1rem 2rem;
+      border-right: 1px solid rgba(255,255,255,.07);
+    }
+    .hero-stat:last-child { border-right: none; }
+    .hs-val {
+      font-family: var(--mono); font-size: .88rem; font-weight: 700;
+      color: var(--amber); margin-bottom: .18rem;
+    }
+    .hs-lab {
+      font-size: .7rem; font-weight: 400;
+      color: rgba(245,240,232,.4); letter-spacing: .04em;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      background: var(--amber); overflow: hidden;
+      padding: .8rem 0; user-select: none;
+    }
+    .ticker-track {
+      display: flex; width: max-content;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-item {
+      font-family: var(--mono); font-size: .68rem;
+      font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--forest);
+      padding: 0 2.2rem; white-space: nowrap;
+    }
+    .tick-dot { opacity: .35; }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION SHARED ── */
+    .wrap { max-width: 1360px; margin: 0 auto; padding: 0 3rem; }
+    .sec-label {
+      font-family: var(--mono); font-size: .68rem;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: .8rem; display: block;
+    }
+    .sec-label.amber { color: rgba(196,124,42,.8); }
+
+    /* ── INTRO ── */
+    #intro { padding: 7rem 0; }
+    .intro-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .intro-hl {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 2.8vw, 3.1rem);
+      line-height: 1.14; letter-spacing: -.025em;
+      color: var(--forest);
+    }
+    .intro-hl em { font-style: italic; color: var(--amber); }
+    .intro-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-family: var(--mono); font-size: .65rem;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--sage); border: 1px solid var(--sage);
+      padding: .3rem .8rem; border-radius: 100px; margin-top: 1.6rem;
+    }
+    .intro-body {
+      font-size: .98rem; font-weight: 400;
+      line-height: 1.78; color: var(--muted);
+    }
+    .intro-body p + p { margin-top: 1.1em; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--forest); padding: 6.5rem 0; }
+    .services-hd {
+      display: flex; align-items: flex-end;
+      justify-content: space-between; gap: 2rem;
+      margin-bottom: 3.5rem;
+    }
+    .services-hl {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 2.8vw, 3.1rem);
+      line-height: 1.14; letter-spacing: -.025em;
+      color: var(--parchment); max-width: 18ch;
+    }
+    .services-sub {
+      font-size: .88rem; line-height: 1.65;
+      color: rgba(245,240,232,.4); max-width: 30ch;
+      text-align: right;
+    }
+    /* asymmetric grid: wide featured + 2×2 small */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 2.1fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 1px; background: rgba(255,255,255,.05);
+      min-height: 520px;
+    }
+    .sc {
+      background: var(--forest); padding: 2.4rem;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: background .3s;
+    }
+    .sc:hover { background: #222d1f; }
+    .sc.featured { grid-row: span 2; justify-content: flex-end; }
+    .sc.featured img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(.28) saturate(.6);
+      transition: transform .7s ease;
+    }
+    .sc.featured:hover img { transform: scale(1.03); }
+    .sc-inner { position: relative; z-index: 2; }
+    .sc-num {
+      font-family: var(--mono); font-size: .65rem;
+      letter-spacing: .12em; color: var(--amber);
+      margin-bottom: 1.1rem; display: block;
+    }
+    .sc-name {
+      font-family: var(--serif);
+      font-size: 1.45rem; letter-spacing: -.02em;
+      color: var(--parchment); margin-bottom: .6rem;
+      line-height: 1.2;
+    }
+    .sc.featured .sc-name { font-size: 2.1rem; }
+    .sc-desc {
+      font-size: .85rem; line-height: 1.65;
+      color: rgba(245,240,232,.45);
+    }
+    .sc-link {
+      display: inline-block; margin-top: 1.6rem;
+      font-family: var(--mono); font-size: .68rem;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--amber); text-decoration: none;
+    }
+    .sc-link::after { content: ' ↗'; }
+
+    /* ── RESULTS BAND ── */
+    #results {
+      position: relative; overflow: hidden; min-height: 65vh;
+      display: flex; align-items: center;
+    }
+    .results-bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(.18) saturate(.5);
+    }
+    /* diagonal amber slice at top */
+    #results::before {
+      content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
+      height: 80px; background: var(--parchment); z-index: 1;
+      clip-path: polygon(0 100%, 100% 0, 100% 100%);
+    }
+    .results-content {
+      position: relative; z-index: 2; width: 100%;
+      padding: 7rem 0;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .results-hl {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 3vw, 3.8rem);
+      line-height: 1.1; letter-spacing: -.03em;
+      color: var(--parchment);
+    }
+    .results-hl em { font-style: italic; color: var(--amber); }
+    .results-body {
+      font-size: .9rem; line-height: 1.7;
+      color: rgba(245,240,232,.5); margin-top: 1.2rem;
+      max-width: 38ch;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;
+    }
+    .stat-val {
+      font-family: var(--serif);
+      font-size: 3.2rem; line-height: 1;
+      letter-spacing: -.04em; color: var(--amber);
+      margin-bottom: .3rem;
+    }
+    .stat-lbl {
+      font-size: .8rem; line-height: 1.5;
+      color: rgba(245,240,232,.5);
+    }
+
+    /* ── REVIEWS ── */
+    #reviews { padding: 8rem 0; }
+    .reviews-hd {
+      display: flex; align-items: flex-end;
+      justify-content: space-between; gap: 2rem;
+      margin-bottom: 5rem;
+    }
+    .reviews-hl {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 2.8vw, 3rem);
+      letter-spacing: -.025em; line-height: 1.14;
+      color: var(--forest);
+    }
+    .rating-block { text-align: right; }
+    .rating-stars {
+      font-size: 1.15rem; color: var(--amber);
+      letter-spacing: .06em; margin-bottom: .2rem;
+    }
+    .rating-sub {
+      font-family: var(--mono); font-size: .65rem;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    }
+    /* editorial layout */
+    .reviews-grid {
+      display: grid; grid-template-columns: 1.45fr 1fr;
+      gap: 3.5rem; align-items: start;
+    }
+    .review-pull { position: relative; }
+    .pull-mark {
+      font-family: var(--serif); font-size: 7rem; line-height: .5;
+      color: var(--amber); opacity: .2;
+      position: absolute; top: -1rem; left: -.3rem;
+      pointer-events: none; user-select: none;
+    }
+    .pull-text {
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+      line-height: 1.42; letter-spacing: -.015em;
+      color: var(--forest); padding-left: .4rem;
+      margin-bottom: 1.4rem;
+    }
+    .pull-author {
+      font-family: var(--mono); font-size: .68rem;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .review-stack { display: flex; flex-direction: column; gap: 1.8rem; }
+    .review-mini {
+      border-left: 2px solid var(--border); padding-left: 1.1rem;
+    }
+    .rm-text {
+      font-size: .92rem; line-height: 1.68;
+      color: var(--warm-text); font-style: italic;
+      margin-bottom: .6rem;
+    }
+    .rm-author {
+      font-family: var(--mono); font-size: .65rem;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    }
+    /* wide reviews spanning both cols */
+    .review-row {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--border);
+      padding-top: 2.5rem; margin-top: .5rem;
+      display: grid; grid-template-columns: 200px 1fr;
+      gap: 3rem; align-items: center;
+    }
+    .rr-meta .rr-stars {
+      font-family: var(--mono); font-size: .68rem;
+      color: var(--amber); letter-spacing: .08em;
+      margin-bottom: .4rem;
+    }
+    .rr-meta .rr-author {
+      font-family: var(--mono); font-size: .65rem;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    }
+    .rr-text {
+      font-size: .96rem; line-height: 1.72;
+      color: var(--warm-text); font-style: italic;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--amber-pale); padding: 7rem 0; overflow: hidden; }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1.25fr;
+      gap: 5.5rem; align-items: center;
+    }
+    .about-img-wrap { position: relative; }
+    .about-img-wrap img {
+      width: 100%; display: block;
+      max-height: 640px; object-fit: cover; object-position: top center;
+    }
+    .about-badge {
+      position: absolute; bottom: 1.5rem; right: -2rem;
+      background: var(--forest); color: var(--parchment);
+      padding: .9rem 1.4rem;
+      font-family: var(--mono); font-size: .65rem;
+      letter-spacing: .08em; text-transform: uppercase;
+      line-height: 1.6;
+    }
+    .about-hl {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 2.8vw, 3.1rem);
+      line-height: 1.14; letter-spacing: -.025em;
+      color: var(--forest); margin-bottom: 1.4rem;
+    }
+    .about-hl em { font-style: italic; }
+    .about-body { font-size: .97rem; line-height: 1.77; color: var(--warm-text); }
+    .about-body p + p { margin-top: 1.1em; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 2rem; }
+    .atag {
+      font-family: var(--mono); font-size: .63rem;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: var(--forest); border: 1px solid rgba(28,34,25,.35);
+      padding: .28rem .65rem; border-radius: 100px;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--forest); padding: 7.5rem 0; }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.1fr;
+      gap: 5rem; align-items: start;
+    }
+    .contact-hl {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 2.8vw, 3.1rem);
+      line-height: 1.14; letter-spacing: -.025em;
+      color: var(--parchment); margin-bottom: 1.2rem;
+    }
+    .contact-hl em { font-style: italic; color: var(--amber); }
+    .contact-details { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.1rem; }
+    .cd-row { display: flex; gap: .9rem; align-items: flex-start; }
+    .cd-key {
+      font-family: var(--mono); font-size: .63rem;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--amber); min-width: 4.5rem; margin-top: .2em;
+    }
+    .cd-val {
+      font-size: .9rem; line-height: 1.55;
+      color: rgba(245,240,232,.6);
+    }
+    /* form */
+    .contact-form { display: flex; flex-direction: column; gap: .85rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
+    .fg { display: flex; flex-direction: column; gap: .35rem; }
+    .fg label {
+      font-family: var(--mono); font-size: .6rem;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: rgba(245,240,232,.35);
+    }
+    .fg input, .fg textarea, .fg select {
+      font-family: var(--sans); font-size: .9rem;
+      color: var(--parchment);
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.09);
+      padding: .75rem 1rem; border-radius: 2px;
+      outline: none; resize: none;
+      transition: border-color .2s, background .2s;
+      appearance: none;
+    }
+    .fg input::placeholder, .fg textarea::placeholder { color: rgba(245,240,232,.18); }
+    .fg input:focus, .fg textarea:focus {
+      border-color: var(--amber);
+      background: rgba(196,124,42,.04);
+    }
+    .form-submit {
+      font-family: var(--sans); font-size: .82rem; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase;
+      color: var(--forest); background: var(--amber);
+      border: none; padding: .9rem 2rem; border-radius: 2px;
+      cursor: pointer; align-self: flex-start;
+      transition: background .25s, transform .2s;
+    }
+    .form-submit:hover { background: var(--amber-d); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--warm-black); padding: 2.2rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid rgba(255,255,255,.05);
+    }
+    .foot-logo {
+      font-family: var(--serif); font-size: 1.2rem;
+      letter-spacing: -.02em; color: rgba(245,240,232,.6);
+    }
+    .foot-mid, .foot-right {
+      font-family: var(--mono); font-size: .6rem;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: rgba(245,240,232,.25);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .r {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .r.v { opacity: 1; transform: none; }
+    .r.delay-1 { transition-delay: .1s; }
+    .r.delay-2 { transition-delay: .2s; }
+    .r.delay-3 { transition-delay: .3s; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 960px) {
+      #nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 8rem 1.5rem 6rem; }
+      .hero-bar { flex-wrap: wrap; }
+      .hero-stat { flex: 50%; border-right: none; border-bottom: 1px solid rgba(255,255,255,.07); }
+      .wrap { padding: 0 1.5rem; }
+      .intro-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .services-hd { flex-direction: column; align-items: flex-start; }
+      .services-sub { text-align: left; max-width: 100%; }
+      .services-grid { grid-template-columns: 1fr; min-height: unset; }
+      .sc.featured { grid-row: span 1; min-height: 320px; }
+      .results-content { grid-template-columns: 1fr; padding: 5rem 0; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .reviews-hd { flex-direction: column; align-items: flex-start; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .review-row { grid-template-columns: 1fr; gap: 1rem; }
+      .about-badge { right: 0; }
+      footer { flex-direction: column; gap: .7rem; text-align: center; padding: 2rem 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Simplia</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <span class="hero-eyebrow">Digital Marketing &nbsp;·&nbsp; Los Angeles &nbsp;·&nbsp; Since 2015</span>
+    <h1 class="hero-h1">
+      We build brands<br>
+      that are <em>impossible<br>to ignore</em> online.
+    </h1>
+    <p class="hero-sub">
+      Web design. Local SEO. Google Ads. Social media. We take on your entire digital presence so you can focus on running your business.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-amber">Start a Project</a>
+      <a href="#services" class="hero-ghost-link">See what we do</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <video
+      src="https://d8j0ntlcm91z4.cloudfront.net/user_3EvwgabBYjZL2rnIWpojenu8BEX/hf_20260610_065603_16bf681f-e4bb-4da5-8297-458fd6ecec66.mp4"
+      autoplay loop muted playsinline
+      poster="https://d8j0ntlcm91z4.cloudfront.net/user_3EvwgabBYjZL2rnIWpojenu8BEX/hf_20260610_063824_cec387d4-f280-4ce5-a792-9569cbb0f59a.png"
+      aria-label="Simplia team reviewing digital strategy in their Los Angeles office">
+    </video>
+  </div>
+  <div class="hero-bar">
+    <div class="hero-stat">
+      <span class="hs-val">4.8&thinsp;★</span>
+      <span class="hs-lab">Google Rating</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hs-val">318</span>
+      <span class="hs-lab">Client Reviews</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hs-val">Asian-Owned</span>
+      <span class="hs-lab">LA Business</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hs-val">10801 National</span>
+      <span class="hs-lab">Suite 500, LA 90064</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item">Web Design &amp; Development <span class="tick-dot">◆</span></span>
+    <span class="ticker-item">Local SEO <span class="tick-dot">◆</span></span>
+    <span class="ticker-item">Google Ads <span class="tick-dot">◆</span></span>
+    <span class="ticker-item">Social Media Management <span class="tick-dot">◆</span></span>
+    <span class="ticker-item">Google My Business <span class="tick-dot">◆</span></span>
+    <span class="ticker-item">Logo &amp; Brand Identity <span class="tick-dot">◆</span></span>
+    <span class="ticker-item">Video Production <span class="tick-dot">◆</span></span>
+    <span class="ticker-item">Ad Campaigns <span class="tick-dot">◆</span></span>
+    <span class="ticker-item">Craigslist &amp; Directory <span class="tick-dot">◆</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">Web Design &amp; Development <span class="tick-dot">◆</span></span>
+    <span class="ticker-item">Local SEO <span class="tick-dot">◆</span></span>
+    <span class="ticker-item">Google Ads <span class="tick-dot">◆</span></span>
+    <span class="ticker-item">Social Media Management <span class="tick-dot">◆</span></span>
+    <span class="ticker-item">Google My Business <span class="tick-dot">◆</span></span>
+    <span class="ticker-item">Logo &amp; Brand Identity <span class="tick-dot">◆</span></span>
+    <span class="ticker-item">Video Production <span class="tick-dot">◆</span></span>
+    <span class="ticker-item">Ad Campaigns <span class="tick-dot">◆</span></span>
+    <span class="ticker-item">Craigslist &amp; Directory <span class="tick-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="wrap">
+    <div class="intro-grid">
+      <div class="r">
+        <h2 class="intro-hl">
+          We don't just build websites.<br>
+          We shape <em>how you're seen</em><br>
+          by the people who matter.
+        </h2>
+        <div class="intro-badge">★ Asian-Owned &amp; LA-Based</div>
+      </div>
+      <div class="intro-body r delay-1">
+        <p>
+          Simplia is a full-service digital marketing agency serving small and medium businesses across Los Angeles. We handle everything — from your first website to your ongoing Google presence — with a dedicated account manager who actually knows your business by name.
+        </p>
+        <p>
+          Our clients don't juggle vendors. They have one team, one point of contact, and one clear strategy. That's what 318 reviews and a 4.8-star rating are built on.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="services-hd">
+      <div class="r">
+        <span class="sec-label amber">What we do</span>
+        <h2 class="services-hl">Every channel.<br>One team.</h2>
+      </div>
+      <p class="services-sub r delay-1">
+        From first click to loyal customer — we manage the full digital journey for your business.
+      </p>
+    </div>
+    <div class="services-grid">
+      <!-- Featured: spans both rows -->
+      <div class="sc featured r">
+        <img
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3EvwgabBYjZL2rnIWpojenu8BEX/hf_20260610_064015_e3db3377-e46c-4ffc-b6af-bfde7e8b74b3.png"
+          alt="Analytics dashboard showing client growth">
+        <div class="sc-inner">
+          <span class="sc-num">01</span>
+          <h3 class="sc-name">Web Design &amp;<br>Development</h3>
+          <p class="sc-desc">Custom websites built to convert. Fast, mobile-first, and optimized for Google from the first line of code. We've launched sites in a single day.</p>
+          <a href="#contact" class="sc-link">Start your project</a>
+        </div>
+      </div>
+      <!-- Small cards -->
+      <div class="sc r delay-1">
+        <span class="sc-num">02</span>
+        <h3 class="sc-name">Local SEO</h3>
+        <p class="sc-desc">Dominate local search and Google Maps so nearby customers find you first — not your competition.</p>
+      </div>
+      <div class="sc r delay-2">
+        <span class="sc-num">03</span>
+        <h3 class="sc-name">Google Ads</h3>
+        <p class="sc-desc">Data-driven paid campaigns managed for maximum ROI. You set the goal — we hit it, and we show you the numbers.</p>
+      </div>
+      <div class="sc r delay-1">
+        <span class="sc-num">04</span>
+        <h3 class="sc-name">Social Media</h3>
+        <p class="sc-desc">Consistent, on-brand content that builds your audience and keeps your business top of mind across every platform.</p>
+      </div>
+      <div class="sc r delay-2">
+        <span class="sc-num">05</span>
+        <h3 class="sc-name">Google My Business</h3>
+        <p class="sc-desc">Full management of your GMB profile — photos, posts, responses, and the accurate information that drives real walk-ins.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS BAND -->
+<section id="results">
+  <img
+    class="results-bg"
+    src="https://d8j0ntlcm91z4.cloudfront.net/user_3EvwgabBYjZL2rnIWpojenu8BEX/hf_20260610_064015_e3db3377-e46c-4ffc-b6af-bfde7e8b74b3.png"
+    alt="">
+  <div class="wrap">
+    <div class="results-content">
+      <div class="r">
+        <span class="sec-label amber">Why it works</span>
+        <h2 class="results-hl">
+          Results you can read<br>
+          on a <em>dashboard,</em><br>
+          not just a pitch deck.
+        </h2>
+        <p class="results-body">
+          We measure everything and show you what it means. Every client gets a dedicated account manager — not a ticket queue.
+        </p>
+      </div>
+      <div class="stats-grid r delay-1">
+        <div>
+          <div class="stat-val">4.8</div>
+          <div class="stat-lbl">Average star rating across 318 verified Google reviews</div>
+        </div>
+        <div>
+          <div class="stat-val">1 day</div>
+          <div class="stat-lbl">From brief to live website — when urgency demands it</div>
+        </div>
+        <div>
+          <div class="stat-val">Full</div>
+          <div class="stat-lbl">Spectrum of services — web, SEO, ads, social, brand, video</div>
+        </div>
+        <div>
+          <div class="stat-val">Named</div>
+          <div class="stat-lbl">Account manager assigned to your business, by name</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="reviews-hd r">
+      <div>
+        <span class="sec-label">Client voices</span>
+        <h2 class="reviews-hl">What our clients<br>actually say.</h2>
+      </div>
+      <div class="rating-block">
+        <div class="rating-stars">★ ★ ★ ★ ★</div>
+        <div class="rating-sub">4.8 &thinsp;·&thinsp; 318 Google Reviews</div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <!-- Main pull quote -->
+      <div class="review-pull r">
+        <span class="pull-mark">&ldquo;</span>
+        <p class="pull-text">
+          &ldquo;Working with Simplia has been a game-changer for my business. They didn&rsquo;t just build a website&mdash;they helped shape how I present my brand online. Their team also took care of my local SEO and Google Ads without me having to stress over it.&rdquo;
+        </p>
+        <span class="pull-author">&mdash; Mariano Nallar, Business Owner</span>
+      </div>
+
+      <!-- Side stack -->
+      <div class="review-stack r delay-1">
+        <div class="review-mini">
+          <p class="rm-text">&ldquo;Love working with them! They built my website and drove traffic to my business. Eshika was my manager&mdash;she is great, makes timely changes, and is very responsive to all of your needs! Definitely would recommend!&rdquo;</p>
+          <span class="rm-author">&mdash; Athena Evans</span>
+        </div>
+        <div class="review-mini">
+          <p class="rm-text">&ldquo;Simplia really helped me&mdash;they made it adorable and very courteous and helped get my site up in one day. Thanks to Shubam, my account manager. I&rsquo;m happy with Simplia.&rdquo;</p>
+          <span class="rm-author">&mdash; Dan Eli</span>
+        </div>
+        <div class="review-mini">
+          <p class="rm-text">&ldquo;Working with Simplia has been awesome. Rich, Adriana are a great team. Really value their work and dedication to their clients.&rdquo;</p>
+          <span class="rm-author">&mdash; City Driving School, Local Guide &middot; 82 reviews</span>
+        </div>
+      </div>
+
+      <!-- Full-span reviews -->
+      <div class="review-row r">
+        <div class="rr-meta">
+          <div class="rr-stars">★★★★★</div>
+          <div class="rr-author">&mdash; Ramothea Webster</div>
+        </div>
+        <p class="rr-text">&ldquo;Simplia has been an outstanding partner in delivering a full spectrum of digital marketing services. From web design and logo creation to social media content, ad campaigns, videos, and even Craigslist postings, their range of expertise is impressive.&rdquo;</p>
+      </div>
+
+      <div class="review-row r delay-1">
+        <div class="rr-meta">
+          <div class="rr-stars">★★★★★</div>
+          <div class="rr-author">&mdash; Marta Wallace<br>Nurse Next Door</div>
+        </div>
+        <p class="rr-text">&ldquo;We have been with Simplia a few months and we have had a great experience so far! Adriana and her entire team have worked diligently to learn about our company, our culture, branding and demographic to help Nurse Next Door Katy/Memorial get noticed.&rdquo;</p>
+      </div>
+
+      <div class="review-row r delay-2">
+        <div class="rr-meta">
+          <div class="rr-stars">★★★★★</div>
+          <div class="rr-author">&mdash; Ritu Kaushal</div>
+        </div>
+        <p class="rr-text">&ldquo;I&rsquo;ve been working with Simplia for over a year, and they have been exceptional in every way. From managing my social media to optimizing my Google My Business, their team is always on point.&rdquo;</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-img-wrap r">
+        <img
+          src="https://d8j0ntlcm91z4.cloudfront.net/user_3EvwgabBYjZL2rnIWpojenu8BEX/hf_20260610_063918_2075b57a-7d3f-4104-9be1-24a32f1458f5.png"
+          alt="Simplia leadership — dedicated account management in Los Angeles">
+        <div class="about-badge">
+          Asian-Owned<br>Business<br>Los Angeles
+        </div>
+      </div>
+      <div class="r delay-1">
+        <span class="sec-label">Who we are</span>
+        <h2 class="about-hl">
+          A team that treats<br>
+          your business like<br>
+          <em>it&rsquo;s their own.</em>
+        </h2>
+        <div class="about-body">
+          <p>
+            Simplia was built on a simple belief: small and medium businesses deserve the same caliber of digital marketing that Fortune 500 companies get. Our team brings enterprise-level strategy to businesses that want results, not just reports.
+          </p>
+          <p>
+            We&rsquo;re based at 10801 National Blvd #500 in the heart of Los Angeles, and we work across every industry&mdash;healthcare, hospitality, automotive, home services, and beyond. When you work with Simplia, your account manager knows your name, your industry, and your goals.
+          </p>
+          <p>
+            &ldquo;Good services&mdash;thank you so much. Joe always takes care of customers.&rdquo;
+          </p>
+        </div>
+        <div class="about-tags">
+          <span class="atag">Web Design</span>
+          <span class="atag">Local SEO</span>
+          <span class="atag">Google Ads</span>
+          <span class="atag">Social Media</span>
+          <span class="atag">Brand Identity</span>
+          <span class="atag">Video</span>
+          <span class="atag">GMB Management</span>
+          <span class="atag">B2B Service</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="r">
+        <span class="sec-label amber">Get in touch</span>
+        <h2 class="contact-hl">
+          Let&rsquo;s make your business<br>
+          <em>impossible to miss.</em>
+        </h2>
+        <p style="font-size:.9rem;line-height:1.7;color:rgba(245,240,232,.45);margin-top:.8rem;max-width:34ch;">
+          Tell us about your business and what you want to grow. We&rsquo;ll come back with a clear plan&mdash;no jargon, no runaround.
+        </p>
+        <div class="contact-details">
+          <div class="cd-row">
+            <span class="cd-key">Address</span>
+            <span class="cd-val">10801 National Blvd, Suite 500<br>Los Angeles, CA 90064</span>
+          </div>
+          <div class="cd-row">
+            <span class="cd-key">Hours</span>
+            <span class="cd-val">Monday &ndash; Friday<br>Contact us for availability</span>
+          </div>
+          <div class="cd-row">
+            <span class="cd-key">Rating</span>
+            <span class="cd-val">4.8 ★ &middot; 318 verified Google reviews</span>
+          </div>
+          <div class="cd-row">
+            <span class="cd-key">Owned</span>
+            <span class="cd-val">Asian-owned business, proudly serving LA</span>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form r delay-1" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="fg">
+            <label for="f-name">Your Name</label>
+            <input type="text" id="f-name" placeholder="Jane Smith" autocomplete="name" required>
+          </div>
+          <div class="fg">
+            <label for="f-biz">Business Name</label>
+            <input type="text" id="f-biz" placeholder="Acme Co.">
+          </div>
+        </div>
+        <div class="fg">
+          <label for="f-email">Email</label>
+          <input type="email" id="f-email" placeholder="jane@yourbusiness.com" autocomplete="email" required>
+        </div>
+        <div class="fg">
+          <label for="f-phone">Phone</label>
+          <input type="tel" id="f-phone" placeholder="(310) 555-0100" autocomplete="tel">
+        </div>
+        <div class="fg">
+          <label for="f-service">I need help with&hellip;</label>
+          <select id="f-service">
+            <option value="" disabled selected>Choose a service</option>
+            <option>Web Design &amp; Development</option>
+            <option>Local SEO</option>
+            <option>Google Ads</option>
+            <option>Social Media Management</option>
+            <option>Google My Business</option>
+            <option>Logo &amp; Brand Identity</option>
+            <option>Everything — full digital presence</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="f-msg">Tell us about your goals</label>
+          <textarea id="f-msg" rows="4" placeholder="What does your business do, and what do you want to grow?"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message &rarr;</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">Simplia</div>
+  <div class="foot-mid">
+    &copy; 2024 Simplia Inc. &nbsp;&middot;&nbsp; 10801 National Blvd #500, Los Angeles, CA 90064 &nbsp;&middot;&nbsp; Asian-Owned Business
+  </div>
+  <div class="foot-right">4.8 ★ &middot; 318 Reviews</div>
+</footer>
+
+<script>
+  // Nav: transparent on hero, frosted on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 80);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Scroll-reveal via IntersectionObserver
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('v'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+  document.querySelectorAll('.r').forEach(el => observer.observe(el));
+
+  // Stagger children of services grid
+  document.querySelectorAll('.services-grid .sc').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.07) + 's';
+  });
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Sent ✓';
+    btn.style.background = '#3d6145';
+    btn.disabled = true;
+  }
+
+  // Ticker: pause on hover
+  const track = document.querySelector('.ticker-track');
+  const wrap  = document.querySelector('.ticker-wrap');
+  wrap.addEventListener('mouseenter', () => track.style.animationPlayState = 'paused');
+  wrap.addEventListener('mouseleave', () => track.style.animationPlayState = 'running');
+</script>
+
+</body>
+</html>
